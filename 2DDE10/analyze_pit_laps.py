@@ -24,7 +24,7 @@ print(f"\nTotal pit stops analyzed: {len(pivot)}")
 print("\nLap times around pit stops (in seconds):")
 print(pivot.head(10).to_string())
 
-# Calculate difference: Lap-2 minus Lap-1
+# Calculate difference: Lap-2 minus Lap-1 as the difference between a normal lap and a push lap
 if 'Lap-2' in pivot.columns and 'Lap-1' in pivot.columns:
     pivot['Diff_L-2_minus_L-1'] = pivot['Lap-2'] - pivot['Lap-1']
     
@@ -54,7 +54,7 @@ if 'Lap-2' in pivot.columns and 'Lap-1' in pivot.columns:
 else:
     print("Missing Lap-2 or Lap-1 columns in pivot table.")
 
-# Calculate difference: Lap+2 minus Lap-2
+# Calculate difference: Lap+2 minus Lap-2 as the difference between two normal laps surrounding the pit stop
 if 'Lap-2' in pivot.columns and 'Lap+2' in pivot.columns:
     pivot['Diff_L+2_minus_L-2'] = pivot['Lap+2'] - pivot['Lap-2']
     
